@@ -4,9 +4,9 @@ import {supabase} from "@/lib/supabase";
 export async function POST(req: NextRequest) {
     try{
         const body = await req.json();
-        const {id, user_ref} = body;
+        const {slot_id, user_ref} = body;
 
-        if(!id || !user_ref) {
+        if(!slot_id || !user_ref) {
             return NextResponse.json (
                 {error: "slot_id and user_ref are required" },
                 {status: 400}
@@ -16,7 +16,7 @@ export async function POST(req: NextRequest) {
         const {data: slot, error: slotErr } = await supabase
         .from("slots")
         .select("*")
-        .eq("id", id)
+        .eq("id", slot_id)
         .single();
 
         if(slotErr || !slot){
@@ -30,7 +30,7 @@ export async function POST(req: NextRequest) {
         const { data: created , error: insertErr} = await supabase
         .from("reservations")
         .insert({
-            id,
+            slot_id,
             user_ref,
             status: "PENDING",
         })
@@ -45,7 +45,7 @@ export async function POST(req: NextRequest) {
         const { error: updateErr  } = await supabase
         .from("slots")
         .update({booked_count: slot.booked_count + 1 })
-        .eq("id", id);
+        .eq("id", slot_id);
 
         if(updateErr) {
             return NextResponse.json({ error: updateErr.message}, { status: 500});
