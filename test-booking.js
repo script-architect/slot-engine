@@ -1,4 +1,4 @@
-const URL = "http://localhost:3001/api/reservations/hold";
+const URL = "http://localhost:3000/api/reservations/hold";
 const SLOT_ID = "0aa1e31c-ecf8-49a4-83cc-dce289889ec6";
 
 const users = ["rahul_1", "priya_2", "amit_3", "neha_4"];
